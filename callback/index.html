@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>EkoPlan – återkoppling från banken</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1rem; color: #222; }
+    a { color: #0b5cad; }
+  </style>
+</head>
+<body>
+  <h1>EkoPlan</h1>
+  <p id="status">Skickar tillbaka till EkoPlan…</p>
+  <p><a id="manual" href="#">Klicka här om inget händer</a></p>
+
+  <script>
+    // Adress till EkoPlan på den egna datorn (https-profilen).
+    // Ändra här om appen körs på en annan port eller adress.
+    var EKOPLAN_CALLBACK = "https://localhost:7022/bankkoppling/callback";
+
+    // Banken skickar code och state (eller error) i adressen – skicka dem vidare oförändrade.
+    var target = EKOPLAN_CALLBACK + window.location.search;
+    document.getElementById("manual").href = target;
+    window.location.replace(target);
+  </script>
+  <noscript>
+    <p>JavaScript är avstängt. Kopiera adressen och byt början till
+       <code>https://localhost:7022/bankkoppling/callback</code>.</p>
+  </noscript>
+</body>
+</html>
